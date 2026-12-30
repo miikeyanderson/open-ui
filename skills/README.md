@@ -51,6 +51,13 @@ Use open-ui-usage to find how three apps handle a streak milestone. Then build o
 Recreate 1889105194 in our player screen.
 ```
 
+Or paste a screenshot. The agent builds from it, and searches the library only for what
+the image does not show:
+
+```text
+Build this screen in SwiftUI.
+```
+
 ## Credit
 
 Adapted from [appllama-skills](https://github.com/Appllama/appllama-skills) by

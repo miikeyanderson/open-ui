@@ -1,6 +1,6 @@
 ---
 name: open-ui-swift-design
-description: Build native iOS screens in Swift and SwiftUI that hold up next to the best shipping apps. Use when designing, building or polishing any iPhone or iPad UI (screens, flows, onboarding, paywalls, tab bars, sheets, settings, empty states), or when working on motion, gestures, navigation, typography, dark mode, Liquid Glass or perceived performance. Covers Apple platform conventions, semantic colors, system controls, navigation rules (push, sheet, full-screen cover, one-way doors), SwiftUI animation and gestures, state design, and a simulator loop that checks every screen in motion. Pairs with open-ui-usage, which finds real recordings to study first. Trigger on "build a screen", "make this screen better", "design the onboarding", "wire up this flow", "polish the UI", "make it feel native", "recreate this interaction in SwiftUI", or any iOS design or implementation task.
+description: Build native iOS screens in Swift and SwiftUI that hold up next to the best shipping apps. Use when designing, building or polishing any iPhone or iPad UI (screens, flows, onboarding, paywalls, tab bars, sheets, settings, empty states), or when working on motion, gestures, navigation, typography, dark mode, Liquid Glass or perceived performance. Covers Apple platform conventions, semantic colors, system controls, navigation rules (push, sheet, full-screen cover, one-way doors), SwiftUI animation and gestures, state design, and a simulator loop that checks every screen in motion. Builds from a screenshot, mockup or recording that the user gives, or from real recordings found with open-ui-usage. Trigger on "build a screen", "build this screenshot", "make this screen better", "design the onboarding", "wire up this flow", "polish the UI", "make it feel native", "recreate this interaction in SwiftUI", or any iOS design or implementation task.
 license: MIT
 metadata:
   adapted-from: https://github.com/Appllama/appllama-skills (appllama-app-design-skill 1.3.0)
@@ -15,6 +15,12 @@ skill sets the standard and the method to reach it.
 
 Do not design a screen from memory when you can watch how a shipping app does it.
 
+**If the user gives a screenshot, mockup or recording,** use it as the main
+reference. Follow "Build from the user's image" below. Do not start with a library
+search.
+
+**If the user gives no reference,** search the library:
+
 1. Use the **open-ui-usage** skill to find recordings of the interaction you need.
    Scan the search results, then take frames of the best ones.
 2. Take the **pattern, not the pixels**: order of importance, control choices,
@@ -23,6 +29,38 @@ Do not design a screen from memory when you can watch how a shipping app does it
 
 If the library has nothing for your screen, say so. Use Apple's own apps and the
 Human Interface Guidelines as the reference.
+
+### Build from the user's image
+
+1. **Read the image before you write code.** List the layout from top to bottom, the
+   system control behind each part, the text style and the color role. Ignore a
+   device frame, a background or a marketing caption around the screen. For sizes, a
+   raw iPhone screenshot is 3 pixels per point (2 on iPhone SE, XR and 11). For any other image, scale it so that
+   the screen is 402 pt wide, and call the sizes approximate.
+2. **Know what the user wants.** "Build this" or "match this" makes the image the
+   target: same layout, order and proportions. "Make this better" makes it the
+   starting point: keep the purpose, name the problems and search the library for
+   answers. If the request does not say, build it to match.
+   When matching, the image wins over a style rule in this skill, such as a title in
+   the navigation bar. Accessibility and working back navigation still apply. Tell the
+   user where the image breaks a rule, such as low contrast.
+3. **Use the project's tokens and components** where they come close to the image. If
+   the image is a design for this project and differs from them on purpose, follow
+   the image. Tell the user where the two disagree.
+4. **List what the image does not show:** motion, what a tap does, the other theme,
+   loading, empty and error states, long text. Design them with the rules in this
+   skill, and tell the user which ones are your choices.
+5. **When the image is the target, search only for those gaps,** such as the
+   transition of a sheet. If the user says not to search, do not search.
+6. **Another company's app:** build the pattern with the user's own name, copy and
+   artwork. Do not copy logos, mascots or illustrations.
+7. **Compare.** Take a screenshot of your version at the same screen size. Put it next
+   to the user's image and fix the differences in position, size, weight and color.
+   Your own names, copy and artwork are meant to differ.
+
+If the user gives a recording, make a contact sheet of it with the `ffmpeg` command
+in [simulator-loop.md](references/simulator-loop.md). Read its motion the same way as
+a library clip.
 
 ## Platform baseline
 
@@ -232,8 +270,9 @@ A screen does not exist until you have seen it run.
    large Dynamic Type.
 3. Record the whole flow as video. Play it once at full speed. Then read it frame
    by frame. Stills say nothing about motion.
-4. Put your contact sheet next to the Open UI sheet you studied. Compare the
-   anchor, the order, the duration and how it settles.
+4. Put your version next to the reference: the user's image, or the contact sheet of
+   the recording you studied. For motion, compare the anchor, the order, the duration
+   and how it settles.
 5. Fix, run and look again. Repeat until you cannot find a flaw at 100% zoom.
 
 Commands, checklist and devices:
@@ -244,8 +283,9 @@ what is unverified. Do not call the screen finished.
 
 ## Definition of done, per screen
 
-- [ ] You can name the pattern you adopted and its Open UI codes, or say that the
-      library had none
+- [ ] You can name your reference: the user's image, the Open UI codes, or "the
+      library had none"
+- [ ] If the user gave an image, yours was compared with it side by side
 - [ ] You can say what the screen is (root, push, sheet, cover), what back does,
       and that no one-way door reopens
 - [ ] Light and dark checked in the simulator

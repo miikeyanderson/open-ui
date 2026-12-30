@@ -72,6 +72,11 @@ python3 "$S" frames 1889105194 --from 0.6 --to 1 --fps 30 # one transition
 **When the user gives you a code,** run `show`, then `frames`. That is the clip
 they mean.
 
+**When the user gives you a screenshot, mockup or recording,** start
+with open-ui-swift-design. If they want it built, search here only for what the image
+does not show, such as motion. If they want it better, use the playbook for an
+existing screen. If they say not to search, do not search.
+
 ## Read a recording
 
 1. **Whole clip at 4 fps.** Find where each transition starts and ends. Do not
@@ -82,21 +87,24 @@ they mean.
    for more than that repeats frames. If the phone is small in the frame, add
    `--zoom 2`. It keeps the middle half and cuts off the top and the bottom.
 3. **Write down what you see.** For a drag or a swipe, use the gesture table in
-   [research-methods.md](references/research-methods.md) as well. This is a real reading of `1889105194`, the
-   Apple Music queue, from 0.3 to 2.2 s:
+   [research-methods.md](references/research-methods.md) as well. This is a real
+   reading of `1889105194`, the Apple Music queue:
 
 | Question | Answer |
 |---|---|
-| What triggers it? | Not shown. No finger is drawn. The first row is tinted while the controls are away, so a touch on the list is likely |
-| What stays anchored? | The header: artwork, title, shuffle and repeat buttons. The list does not move either |
+| What triggers it? | Picking up a row to reorder it. No finger is drawn, but the row is tinted at 0.9 s and dragged from 4.3 s |
+| What stays anchored? | The header: artwork, title, shuffle and repeat buttons |
 | What moves, fades or changes shape? | The playback controls slide down and fade out together. The list then fills the space from the top down |
 | How long is it, from first to last moving frame? | Hide: about 0.2 s. Return: about 0.3 s |
 | Does it overshoot? | No |
-| What commits it, and what cancels it? | Not shown |
+| What commits it, and what cancels it? | Dropping the row brings the controls back, also when the row did not move |
 
 The guide for this clip says that the user drags the whole player down and
 returns to the library. The frames show nothing like that. This is why rule 1
 exists.
+
+Read the whole clip before you fill in the table. The first 2 seconds show the
+controls leave, but not why. The reason appears only after 4 seconds.
 
 One tile at 30 fps is 33 ms, so your timings are good to about ±33 ms. You can
 measure a duration and an overshoot. You cannot read a spring's parameters from

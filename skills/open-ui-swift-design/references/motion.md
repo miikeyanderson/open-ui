@@ -279,9 +279,12 @@ Take the timing and the anchor from the clip. Take the tool from here.
 ## Worked example: from a clip to code
 
 Clip `1889105194`, the Apple Music queue. The frames show that the controls slide
-down by about half of their height and fade out in 0.2 s. They return in 0.3 s. The
-list never moves. The clip does not show the trigger, so "hide while scrolling" is
-a choice made here. This example needs iOS 18.
+down by about half of their height and fade out in 0.2 s. They return in 0.3 s.
+They leave when the user picks up a row to reorder it, and return when the row drops.
+
+`.onMove` reports only the drop, not the pick-up. So this example hides the controls
+while the list scrolls. That is a change from the clip, and your notes must say so. It
+needs iOS 18.
 
 ```swift
 struct QueueScreen: View {

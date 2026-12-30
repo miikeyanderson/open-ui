@@ -2,6 +2,8 @@
 
 Use this collection to decide how an interface should respond to input. Start with the user's task and the target project's design system. Treat the archived examples as reference material. Keep implementation changes in the user's target project unless the request concerns this repository.
 
+The [agent skills](skills/README.md) add a search script, frame sheets and SwiftUI build rules on top of this guide.
+
 ## Find a precise reference
 
 1. Start with [apps](APPS.md) for product behavior or [tags](browse/tags.md) for a gesture, component or effect. For a machine lookup, open [guides/index.json](guides/index.json). Its values are paths from the repository root.

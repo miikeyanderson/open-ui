@@ -152,6 +152,7 @@ featured=['ChatGPT','Instagram','YouTube','Spotify','Netflix','TikTok','WhatsApp
 top=[n for n in featured if n in names]+sorted(set(names)-set(featured),key=str.casefold)
 preview='https://openui.lol/'
 md=f"""[![Open UI · 500+ apps](design/cover.svg)]({preview})
+<a href="https://upstar.dev/r/21ar/open-ui"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/21ar/open-ui/rank-card-dark.svg"><img alt="Upstar" src="https://upstar.dev/badge/21ar/open-ui/rank-card.svg" width="250" height="55"></picture></a>
 
 **Open UI is a library of 2,400+ UI interactions from 500+ apps for designers and AI agents.** Watch how real interfaces respond to a tap, swipe, or drag, then use the accompanying `DESIGN.md` guide to adapt the pattern to your project.
 
@@ -169,6 +170,10 @@ anchored, and how the transition settles. Adapt those patterns to my existing
 components and design tokens. Test touch, keyboard, and reduced motion.
 Show me what changed and link the examples you used.""".splitlines()))
 md+=f"""[![Browse Open UI recordings by app, interaction, or category](design/gallery.png)]({preview})
+
+### Agent skills for native Swift
+
+Two [skills](skills/README.md) teach your agent to search these recordings, read them frame by frame and build the result in SwiftUI.
 
 ### From recording to implementation
 

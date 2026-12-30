@@ -16,6 +16,10 @@ Use 21ar/open-ui on GitHub to design and build the interaction I'm working on. R
 
 [![Browse Open UI recordings by app, interaction, or category](design/gallery.png)](https://openui.lol/)
 
+### Agent skills for native Swift
+
+Two [skills](skills/README.md) teach your agent to search these recordings, read them frame by frame and build the result in SwiftUI.
+
 ### From recording to implementation
 
 See how [Bevel’s personality picker](guides/references/1641945550/DESIGN.md) changes the avatar and its description with each swipe. Compare it with [other carousels](browse/tag-carousel-f1f842e1.md).
